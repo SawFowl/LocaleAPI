@@ -250,7 +250,7 @@ public class LocalesListImpl<T extends Translation> implements LocalesList<T> {
 	private void saveAssets(Locale locale) {
 		for(ConfigTypes configType : ConfigTypes.values()) {
 			String configTypeName = configType.toString();
-			container.openResource(File.separator + "assets" + File.separator + getPluginID() + File.separator + "lang" + File.separator + locale.toLanguageTag() + configTypeName).ifPresent(inputStream -> {
+			container.resource().open(File.separator + "assets" + File.separator + getPluginID() + File.separator + "lang" + File.separator + locale.toLanguageTag() + configTypeName).ifPresent(inputStream -> {
 				File localeFile = path.resolve(locale.toLanguageTag() + configTypeName).toFile();
 				if(!localeFile.exists() && !contains(locale)) {
 					try {

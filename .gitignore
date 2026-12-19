@@ -38,3 +38,4 @@ shading-geyser/bin
 shading-configure/.settings
 shading-configure/build
 shading-configure/bin
+api/maven-build.gradle
